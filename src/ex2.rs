@@ -1,26 +1,34 @@
 use std::collections::HashMap;
 use std::{cmp::Ordering, error::Error};
 
-fn get_distance(char: char) -> usize {
-    let mut waypoints = "roygbv".chars();
+const COLOR_CYCLE: &[char] = &['r', 'o', 'y', 'g', 'b', 'v'];
+const COLOR_COUNT: usize = COLOR_CYCLE.len();
 
-    waypoints.position(|c| c == char).unwrap()
+fn get_color_index(char: char) -> Result<usize, std::io::Error> {
+    let mut waypoints: std::str::Chars<'_> = "roygbv".chars();
+
+    waypoints.position(|c| c == char).ok_or_else(|| {
+        std::io::Error::new(
+            std::io::ErrorKind::InvalidInput,
+            format!("unknown color: {char}"),
+        )
+    })
 }
 
 pub(crate) fn run_ex_2_1(lines: &[&str]) -> Result<usize, Box<dyn Error>> {
     let instructions = lines[0].chars();
-    let mut cur = 0;
+    let mut current_index = 0;
     let mut output = 0;
 
-    for i in instructions {
-        let dist = get_distance(i);
+    for color in instructions {
+        let index = get_color_index(color)?;
 
-        match dist.cmp(&cur) {
-            Ordering::Less => output += 6 - (cur - dist),
-            Ordering::Greater => output += dist - cur,
-            Ordering::Equal => output += 6
+        match index.cmp(&current_index) {
+            Ordering::Less => output += COLOR_COUNT - (current_index - index),
+            Ordering::Greater => output += index - current_index,
+            Ordering::Equal => output += COLOR_COUNT
         }
-        cur = get_distance(i);
+        current_index = index;
     }
 
     Ok(output)
@@ -37,12 +45,12 @@ pub(crate) fn run_ex_2_2(lines: &[&str]) -> Result<usize, Box<dyn Error>> {
     let mut remainer = 0;
 
     for char in priority {
-        let occurences = instructions_occurences.get(&char).unwrap_or_else(||{&0});
+        let occurences = instructions_occurences.get(&char).unwrap_or_default();
         if *occurences == 0 {
             remainer += 1;
             continue;
         }
-        output += occurences * 6 - (remainer + 1);
+        output += occurences * COLOR_COUNT - (remainer + 1);
         remainer = 0;
     }
     Ok(output)

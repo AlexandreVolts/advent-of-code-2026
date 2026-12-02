@@ -1,14 +1,22 @@
 mod ex1;
+mod ex2;
 
 use std::error::Error;
 use std::fs;
 
 fn main() -> Result<(), Box<dyn Error>> {
-    let contents = fs::read_to_string("assets/1.txt")?;
-    let lines: Vec<&str> = contents.lines().collect();
+    let functions: [Box<fn(&[&str]) -> Result<usize, Box<dyn Error + 'static>>>; 3] = [
+        Box::new(ex1::run_ex_1_1),
+        Box::new(ex1::run_ex_1_2),
+        Box::new(ex2::run_ex_2_1),
+    ];
 
-    println!("{}", ex1::run_ex_1_1(&lines)?);
-    println!("{}", ex1::run_ex_1_2(&lines)?);
+    for (index, f) in functions.into_iter().enumerate() {
+        let file_index = index / 2 + 1;
+        let contents = fs::read_to_string(format!("assets/{file_index}.txt"))?;
+        let lines: Vec<&str> = contents.lines().collect();
 
+        println!("Exercise {}-{}: {}", file_index, index % 2, f(&lines)?);
+    }
     Ok(())
 }

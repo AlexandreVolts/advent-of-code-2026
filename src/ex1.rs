@@ -15,23 +15,23 @@ fn convert_to_occurences_map(lines: &[&str]) -> Vec<NumberOccurrence> {
 
 fn multiply_numbers_from_occurence_map(
     lines: &[NumberOccurrence],
-) -> Result<i128, Box<dyn Error>> {
+) -> Result<usize, Box<dyn Error>> {
     let numbers = lines[0..3]
         .iter()
-        .map(|(key, _value)| key.trim().parse::<i128>())
+        .map(|(key, _value)| key.trim().parse::<usize>())
         .collect::<Result<Vec<_>, _>>()?;
 
     Ok(numbers.into_iter().product())
 }
 
-pub(crate) fn run_ex_1_1(lines: &[&str]) -> Result<i128, Box<dyn Error>> {
+pub(crate) fn run_ex_1_1(lines: &[&str]) -> Result<usize, Box<dyn Error>> {
     let mut entries = convert_to_occurences_map(lines);
 
     entries.sort_by(|(_keya, a), (_keyb, b )| b.cmp(a));
     multiply_numbers_from_occurence_map(&entries)
 }
 
-pub(crate) fn run_ex_1_2(lines: &[&str]) -> Result<i128, Box<dyn Error>> {
+pub(crate) fn run_ex_1_2(lines: &[&str]) -> Result<usize, Box<dyn Error>> {
     let mut entries = convert_to_occurences_map(lines);
 
     entries.sort_by(|(_keya, a), (_keyb, b )| a.cmp(b));

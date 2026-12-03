@@ -45,8 +45,8 @@ pub(crate) fn run_ex_2_2(lines: &[&str]) -> Result<usize, Box<dyn Error>> {
     let mut remainer = 0;
 
     for char in priority {
-        let occurences = instructions_occurences.get(&char).unwrap_or_default();
-        if *occurences == 0 {
+        let occurences = instructions_occurences.get(&char).copied().unwrap_or_default();
+        if occurences == 0 {
             remainer += 1;
             continue;
         }

@@ -47,3 +47,7 @@ pub(crate) fn run_ex_4_1(lines: &[&str]) -> Result<usize, Box<dyn Error>> {
     
     Ok(output)
 }
+
+pub(crate) fn run_ex_4_2(lines: &[&str]) -> Result<usize, Box<dyn Error>> {    
+    Ok(get_min_pattern_size(&lines.join(""))) 
+}

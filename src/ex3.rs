@@ -52,3 +52,7 @@ pub(crate) fn run_ex_3_1(lines: &[&str]) -> Result<usize, Box<dyn Error>> {
 
     Ok(output)
 }
+
+pub(crate) fn run_ex_3_2(_lines: &[&str]) -> Result<usize, Box<dyn Error>> {    
+    Ok(0)
+}

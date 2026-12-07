@@ -2,12 +2,13 @@ mod ex1;
 mod ex2;
 mod ex3;
 mod ex4;
+mod ex5;
 
 use std::error::Error;
 use std::fs;
 
 fn main() -> Result<(), Box<dyn Error>> {
-    let functions: [Box<fn(&[&str]) -> Result<usize, Box<dyn Error + 'static>>>; 8] = [
+    let functions: [Box<fn(&[&str]) -> Result<usize, Box<dyn Error + 'static>>>; 9] = [
         Box::new(ex1::run_ex_1_1),
         Box::new(ex1::run_ex_1_2),
         Box::new(ex2::run_ex_2_1),
@@ -15,7 +16,8 @@ fn main() -> Result<(), Box<dyn Error>> {
         Box::new(ex3::run_ex_3_1),
         Box::new(ex3::run_ex_3_2),
         Box::new(ex4::run_ex_4_1),
-        Box::new(ex4::run_ex_4_2)
+        Box::new(ex4::run_ex_4_2),
+        Box::new(ex5::run_ex_5_1)
     ];
 
     for (index, f) in functions.into_iter().enumerate() {

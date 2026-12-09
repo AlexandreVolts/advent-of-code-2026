@@ -94,3 +94,7 @@ pub(crate) fn run_ex_5_1(lines: &[&str]) -> Result<usize, Box<dyn Error>> {
     loop_on_instructions(&mut collection, &instructions, 3, 0)?;
     Ok(collection.iter().sum())
 }
+
+pub(crate) fn run_ex_5_2(_lines: &[&str]) -> Result<usize, Box<dyn Error>> {
+    Ok(0)
+}

@@ -24,16 +24,16 @@ fn multiply_numbers_from_occurence_map(
     Ok(numbers.into_iter().product())
 }
 
-pub(crate) fn run_ex_1_1(lines: &[&str]) -> Result<usize, Box<dyn Error>> {
+pub(crate) fn run_ex_1_1(lines: &[&str]) -> Result<String, Box<dyn Error>> {
     let mut entries = convert_to_occurences_map(lines);
 
     entries.sort_by(|(_keya, a), (_keyb, b )| b.cmp(a));
-    multiply_numbers_from_occurence_map(&entries)
+    Ok(multiply_numbers_from_occurence_map(&entries)?.to_string())
 }
 
-pub(crate) fn run_ex_1_2(lines: &[&str]) -> Result<usize, Box<dyn Error>> {
+pub(crate) fn run_ex_1_2(lines: &[&str]) -> Result<String, Box<dyn Error>> {
     let mut entries = convert_to_occurences_map(lines);
 
     entries.sort_by(|(_keya, a), (_keyb, b )| a.cmp(b));
-    multiply_numbers_from_occurence_map(&entries)
+    Ok(multiply_numbers_from_occurence_map(&entries)?.to_string())
 }

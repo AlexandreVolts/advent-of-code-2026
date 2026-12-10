@@ -44,12 +44,12 @@ fn get_min_pattern_size(line: &str) -> usize {
     return output;
 }
 
-pub(crate) fn run_ex_4_1(lines: &[&str]) -> Result<usize, Box<dyn Error>> {
+pub(crate) fn run_ex_4_1(lines: &[&str]) -> Result<String, Box<dyn Error>> {
     let output = lines.iter().fold(0, |acc, cur|{acc + get_min_pattern_size(cur)});
     
-    Ok(output)
+    Ok(output.to_string())
 }
 
-pub(crate) fn run_ex_4_2(lines: &[&str]) -> Result<usize, Box<dyn Error>> {    
-    Ok(get_min_pattern_size(&lines.join(""))) 
+pub(crate) fn run_ex_4_2(lines: &[&str]) -> Result<String, Box<dyn Error>> {
+    Ok(get_min_pattern_size(&lines.join("")).to_string())
 }

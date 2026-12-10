@@ -15,7 +15,7 @@ fn get_color_index(char: char) -> Result<usize, std::io::Error> {
     })
 }
 
-pub(crate) fn run_ex_2_1(lines: &[&str]) -> Result<usize, Box<dyn Error>> {
+pub(crate) fn run_ex_2_1(lines: &[&str]) -> Result<String, Box<dyn Error>> {
     let instructions = lines[0].chars();
     let mut current_index = 0;
     let mut output = 0;
@@ -31,10 +31,10 @@ pub(crate) fn run_ex_2_1(lines: &[&str]) -> Result<usize, Box<dyn Error>> {
         current_index = index;
     }
 
-    Ok(output)
+    Ok(output.to_string())
 }
 
-pub(crate) fn run_ex_2_2(lines: &[&str]) -> Result<usize, Box<dyn Error>> {
+pub(crate) fn run_ex_2_2(lines: &[&str]) -> Result<String, Box<dyn Error>> {
     let priority = "rvbgyo".chars();
     let instructions_occurences = lines[0].chars()
         .fold(HashMap::<char, usize>::new(), |mut hashmap, key| {
@@ -53,5 +53,5 @@ pub(crate) fn run_ex_2_2(lines: &[&str]) -> Result<usize, Box<dyn Error>> {
         output += occurences * COLOR_COUNT - (remainer + 1);
         remainer = 0;
     }
-    Ok(output)
+    Ok(output.to_string())
 }

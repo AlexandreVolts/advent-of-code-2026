@@ -46,13 +46,13 @@ fn get_tree_positions(forest: &[&str]) -> Vec<Pos> {
     output
 }
 
-pub(crate) fn run_ex_3_1(lines: &[&str]) -> Result<usize, Box<dyn Error>> {
+pub(crate) fn run_ex_3_1(lines: &[&str]) -> Result<String, Box<dyn Error>> {
     let trees = get_tree_positions(lines);
     let output = trees.iter().fold(0,|acc, (x, y)| acc + fetch_tree_pattern_on(lines, *x, *y));
 
-    Ok(output)
+    Ok(output.to_string())
 }
 
-pub(crate) fn run_ex_3_2(_lines: &[&str]) -> Result<usize, Box<dyn Error>> {    
-    Ok(0)
+pub(crate) fn run_ex_3_2(_lines: &[&str]) -> Result<String, Box<dyn Error>> {
+    Ok(0.to_string())
 }

@@ -87,14 +87,14 @@ fn loop_on_instructions(
     return Ok(());
 }
 
-pub(crate) fn run_ex_5_1(lines: &[&str]) -> Result<usize, Box<dyn Error>> {
+pub(crate) fn run_ex_5_1(lines: &[&str]) -> Result<String, Box<dyn Error>> {
     let mut collection: HashSet<usize> = HashSet::new();
     let instructions = parse_instructions(lines[0]);
 
     loop_on_instructions(&mut collection, &instructions, 3, 0)?;
-    Ok(collection.iter().sum())
+    Ok(collection.iter().sum::<usize>().to_string())
 }
 
-pub(crate) fn run_ex_5_2(_lines: &[&str]) -> Result<usize, Box<dyn Error>> {
-    Ok(0)
+pub(crate) fn run_ex_5_2(_lines: &[&str]) -> Result<String, Box<dyn Error>> {
+    Ok(0.to_string())
 }

@@ -93,9 +93,8 @@ fn get_point_coords(lines: &[&str], cur: &str) -> Result<Point, Box<dyn Error>> 
     }
 }
 
-pub(crate) fn run_ex_7_1(lines: &[&str]) -> Result<usize, Box<dyn Error>> {
+pub(crate) fn run_ex_7_1(lines: &[&str]) -> Result<String, Box<dyn Error>> {
     let (x, y) = get_point_coords(lines, START_POINT)?;
 
-    println!("{x},{y}");
-    Ok(0)
+    Ok(format!("{x},{y}"))
 }

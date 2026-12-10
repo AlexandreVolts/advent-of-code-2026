@@ -60,14 +60,14 @@ fn get_distances_from(start_light: &usize, graph: Graph) -> (&usize, usize) {
     return (start_light, visited.values().sum());
 }
 
-pub(crate) fn run_ex_6_1(lines: &[&str]) -> Result<usize, Box<dyn Error>> {
+pub(crate) fn run_ex_6_1(lines: &[&str]) -> Result<String, Box<dyn Error>> {
     let graph = build_graph(parse_all_links(lines)?);
     let mut distances = graph.keys().map(|light| get_distances_from(light, graph.clone())).collect::<Vec<(&usize, usize)>>();
 
     distances.sort_by(|(_l1, d1), (|_l2, d2)| d1.cmp(d2));
-    Ok(*distances[0].0)
+    Ok(distances[0].0.to_string())
 }
 
-pub(crate) fn run_ex_6_2(_lines: &[&str]) -> Result<usize, Box<dyn Error>> {
-    Ok(0)
+pub(crate) fn run_ex_6_2(_lines: &[&str]) -> Result<String, Box<dyn Error>> {
+    Ok(0.to_string())
 }

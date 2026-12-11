@@ -10,7 +10,7 @@ use std::error::Error;
 use std::fs;
 
 fn main() -> Result<(), Box<dyn Error>> {
-    let functions: [Box<fn(&[&str]) -> Result<String, Box<dyn Error + 'static>>>; 13] = [
+    let functions: [Box<fn(&[&str]) -> Result<String, Box<dyn Error + 'static>>>; 14] = [
         Box::new(ex1::run_ex_1_1),
         Box::new(ex1::run_ex_1_2),
         Box::new(ex2::run_ex_2_1),
@@ -23,7 +23,8 @@ fn main() -> Result<(), Box<dyn Error>> {
         Box::new(ex5::run_ex_5_2),
         Box::new(ex6::run_ex_6_1),
         Box::new(ex6::run_ex_6_2),
-        Box::new(ex7::run_ex_7_1)
+        Box::new(ex7::run_ex_7_1),
+        Box::new(ex7::run_ex_7_2),
     ];
 
     for (index, f) in functions.into_iter().enumerate() {

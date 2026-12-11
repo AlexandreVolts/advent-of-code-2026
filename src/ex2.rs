@@ -26,7 +26,7 @@ pub(crate) fn run_ex_2_1(lines: &[&str]) -> Result<String, Box<dyn Error>> {
         match index.cmp(&current_index) {
             Ordering::Less => output += COLOR_COUNT - (current_index - index),
             Ordering::Greater => output += index - current_index,
-            Ordering::Equal => output += COLOR_COUNT
+            Ordering::Equal => output += COLOR_COUNT,
         }
         current_index = index;
     }
@@ -36,16 +36,20 @@ pub(crate) fn run_ex_2_1(lines: &[&str]) -> Result<String, Box<dyn Error>> {
 
 pub(crate) fn run_ex_2_2(lines: &[&str]) -> Result<String, Box<dyn Error>> {
     let priority = "rvbgyo".chars();
-    let instructions_occurences = lines[0].chars()
-        .fold(HashMap::<char, usize>::new(), |mut hashmap, key| {
-            *hashmap.entry(key).or_default() += 1;
-            hashmap
-        });
+    let instructions_occurences = lines[0]
+            .chars()
+            .fold(HashMap::<char, usize>::new(), |mut hashmap, key| {
+                *hashmap.entry(key).or_default() += 1;
+                hashmap
+            });
     let mut output: usize = 1;
     let mut remainer = 0;
 
     for char in priority {
-        let occurences = instructions_occurences.get(&char).copied().unwrap_or_default();
+        let occurences = instructions_occurences
+            .get(&char)
+            .copied()
+            .unwrap_or_default();
         if occurences == 0 {
             remainer += 1;
             continue;

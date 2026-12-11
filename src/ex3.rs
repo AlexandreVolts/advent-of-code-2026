@@ -12,10 +12,15 @@ fn has_tree_on(forest: &[&str], x: usize, y: usize) -> bool {
     forest[y].chars().nth(x).unwrap_or_default() == TREE_SYMBOL
 }
 
-fn has_tree_pattern_on_radius(forest: &[&str], top_left_x: usize, top_left_y: usize, radius: usize) -> bool {
+fn has_tree_pattern_on_radius(
+    forest: &[&str],
+    top_left_x: usize,
+    top_left_y: usize,
+    radius: usize,
+) -> bool {
     has_tree_on(forest, top_left_x, top_left_y + radius)
-    && has_tree_on(forest, top_left_x + radius, top_left_y)
-    && has_tree_on(forest, top_left_x + radius, top_left_y + radius)
+        && has_tree_on(forest, top_left_x + radius, top_left_y)
+        && has_tree_on(forest, top_left_x + radius, top_left_y + radius)
 }
 
 fn fetch_tree_pattern_on(forest: &[&str], top_left_x: usize, top_left_y: usize) -> usize {
@@ -48,7 +53,9 @@ fn get_tree_positions(forest: &[&str]) -> Vec<Pos> {
 
 pub(crate) fn run_ex_3_1(lines: &[&str]) -> Result<String, Box<dyn Error>> {
     let trees = get_tree_positions(lines);
-    let output = trees.iter().fold(0,|acc, (x, y)| acc + fetch_tree_pattern_on(lines, *x, *y));
+    let output = trees
+        .iter()
+        .fold(0, |acc, (x, y)| acc + fetch_tree_pattern_on(lines, *x, *y));
 
     Ok(output.to_string())
 }
